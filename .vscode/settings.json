@@ -1,0 +1,177 @@
+{
+  // =========================================================
+  // Copilot設定
+  // =========================================================
+
+  // Copilot（チャット／エージェント）がターミナルでコマンドを実行する際の自動承認リスト
+  // true = 確認なしで自動実行、false = 必ず手動承認を求める（安全装置）
+  "chat.tools.terminal.autoApprove": {
+    "npm run build": true, // ビルド実行を自動許可
+    "npm test": true, // テスト実行を自動許可
+    "git status": true, // 変更状況の確認を自動許可
+    "git diff": true, // 差分の確認を自動許可
+    "rm -rf": false, // 強制削除コマンドは誤操作防止のため自動許可しない
+    "npm run lint": true, // ESLintチェックを自動許可
+    "npx tsc --noEmit": true, // TypeScriptの型チェックを自動許可
+    "git push": false, // pushは事故防止のため必ず手動確認にする
+  },
+
+  // 全ツールを完全自動承認する（YOLOモード）。隔離環境・ブランチ運用時のみ検討
+  // "chat.tools.global.autoApprove": true,
+
+  // エージェントが1回の指示で連続してツール呼び出しを行える上限回数
+  "chat.agent.maxRequests": 50,
+
+  // Copilot チャット画面内のセッション一覧のレイアウト向き（"stacked" = 上下に積み重ね）
+  "chat.viewSessions.orientation": "stacked",
+
+  // Copilot が自動で読み込むカスタム指示ファイル（ルール）の参照先リスト
+  // true にしたフォルダ・ファイルの内容を前提知識として取り込む
+  "chat.instructionsFilesLocations": {
+    ".github/instructions": true, // プロジェクト内の GitHub 用指示フォルダ
+    ".claude/rules": true, // プロジェクト内の Claude 用ルールフォルダ
+    "~/.copilot/instructions": true, // ユーザーホーム配下のグローバルな Copilot 指示
+    "~/.claude/rules": true, // ユーザーホーム配下のグローバルな Claude ルール
+    // 以下6行は Postman 拡張機能などが /tmp に生成する API テスト用の指示ファイル（環境依存のため必要時のみ）
+    "/tmp/postman-collections-post-response.instructions.md": true,
+    "/tmp/postman-collections-pre-request.instructions.md": true,
+    "/tmp/postman-folder-post-response.instructions.md": true,
+    "/tmp/postman-folder-pre-request.instructions.md": true,
+    "/tmp/postman-http-request-post-response.instructions.md": true,
+    "/tmp/postman-http-request-pre-request.instructions.md": true,
+  },
+
+  // =========================================================
+  // エディタ・フォーマット・Lint
+  // =========================================================
+
+  // デフォルトのフォーマッターを Prettier 拡張機能に設定
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+
+  // ファイル保存時に自動で Prettier のコード整形を実行する
+  "editor.formatOnSave": true,
+
+  // ファイル保存時に自動で実行するコードアクション
+  "editor.codeActionsOnSave": {
+    // 明示的に保存したとき（Cmd+S / Ctrl+S）に ESLint の自動修正（--fix 相当）を実行
+    "source.fixAll.eslint": "explicit",
+  },
+
+  // インデント幅（スペース何個分か)
+  // "editor.tabSize": 2,
+
+  // Tab キーを押したときにタブ文字ではなくスペースを挿入する
+  // "editor.insertSpaces": true,
+
+  // エディタ右側に縦線（文字数の目安ガイドライン）を表示する
+  // "editor.rulers": [80, 120],
+
+  // 空白文字を可視化する（"boundary" = 単語間以外の先頭・末尾の空白のみ表示）
+  // "editor.renderWhitespace": "boundary",
+
+  // スクロール時に現在の関数・クラス名を画面上部に固定表示する
+  // "editor.stickyScroll.enabled": true,
+
+  // インラインのコード補完（ゴーストテキスト）を有効にする
+  // "editor.inlineSuggest.enabled": false,
+
+  // =========================================================
+  // 差分・レビュー系
+  // =========================================================
+
+  // 差分エディタで先頭・末尾の空白の違いを無視するか（true = 空白だけの差分を隠す）
+  // "diffEditor.ignoreTrimWhitespace": false,
+
+  // 差分エディタを横並び（true）にするか、縦並び（false）にするか
+  // "diffEditor.renderSideBySide": true,
+
+  // 変更されていない行を自動で折りたたんで、差分箇所だけに集中しやすくする
+  // "diffEditor.hideUnchangedRegions.enabled": true,
+
+  // 差分エディタで長すぎる行を折り返して表示する
+  // "diffEditor.wordWrap": "off",
+
+  // Git のコミット時にステージング済みの変更がなければ、全変更を自動ステージしてコミットするか
+  // "git.enableSmartCommit": true,
+
+  // リモートの変更を定期的に自動でフェッチ（取得）するか（"all" = 全リモート対象）
+  // "git.autofetch": "all",
+
+  // Git の同期（pull & push）実行時に確認ダイアログを出さないようにする
+  // "git.confirmSync": false,
+
+  // =========================================================
+  // ファイル・保存系
+  // =========================================================
+
+  // 自動保存のタイミング（"off" = 手動、"afterDelay" = 一定時間後、"onFocusChange" = フォーカスを外した時）
+  // "files.autoSave": "afterDelay",
+
+  // "files.autoSave": "afterDelay" のときの待機時間（ミリ秒）
+  // "files.autoSaveDelay": 1000,
+
+  // 保存時に行末の余計な空白を自動で削除する
+  "files.trimTrailingWhitespace": true,
+
+  // 保存時にファイル末尾に必ず空行（改行）を1行追加する
+  "files.insertFinalNewline": true,
+
+  // 保存時にファイル末尾の余計な複数空行を1行にまとめる
+  "files.trimFinalNewlines": true,
+
+  // ファイルのデフォルト文字コード
+  "files.encoding": "utf8",
+
+  // ファイルのデフォルト改行コード（"\n" = LF / Mac・Linux・CI 統一向け）
+  // "files.eol": "\n",
+
+  // エクスプローラー上で非表示にするフォルダ・ファイル
+  // "files.exclude": {
+  //   "**/.git": true,
+  //   "**/node_modules": true,
+  //   "**/dist": true
+  // },
+
+  // 全文検索（Cmd+Shift+F / Ctrl+Shift+F）の対象から除外するフォルダ
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/dist": true,
+    "**/.next": true,
+  },
+
+  // ファイル変更監視の対象から除外してメモリ・CPU負荷を下げるフォルダ
+  "files.watcherExclude": {
+    "**/.git/objects/**": true,
+    "**/node_modules/**": true,
+    "**/dist/**": true,
+  },
+
+  // =========================================================
+  // TypeScript / JavaScript
+  // =========================================================
+
+  // ファイルやフォルダを移動・リネームした際、JS/TS の import パスを自動更新する
+  // "always" = 毎回確認ダイアログを出さずに自動で書き換える
+  "js/ts.updateImportsOnFileMove.enabled": "always",
+
+  // 自動 import 時のパス表記（"shortest" = 最も短いパス、"relative" = 相対パスなど）
+  // "typescript.preferences.importModuleSpecifier": "shortest",
+
+  // プロジェクト内の node_modules にある TypeScript バージョンを優先して使う指定
+  // "typescript.tsdk": "node_modules/typescript/lib",
+
+  // =========================================================
+  // Git / セキュリティ・外観
+  // =========================================================
+
+  // 開いたフォルダの「親フォルダ」にある .git を自動でリポジトリとして認識しない設定
+  // 意図しない上位フォルダの Git 履歴を巻き込むのを防ぐ
+  "git.openRepositoryInParentFolders": "never",
+
+  // 信頼していないワークスペース内で単体ファイルを開くときの挙動
+  // "open" = 警告や制限モード（Restricted Mode）で止まらず、そのまま開く
+  "security.workspace.trust.untrustedFiles": "open",
+
+  // VS Code 全体のカラーテーマ（Mermaid Dark）
+  "workbench.colorTheme": "Mermaid Dark",
+}
